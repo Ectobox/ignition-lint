@@ -1,0 +1,81 @@
+{
+  "_ectobox": "Ectobox-specific ignition-lint configuration. Aligned with ectobox-platform/perspective.md and ignition_naming_conventions.md.",
+  "NamePatternRule": {
+    "enabled": true,
+    "kwargs": {
+      "node_type_specific_rules": {
+        "component": {
+          "convention": "PascalCase",
+          "min_length": 2,
+          "severity": "warning",
+          "skip_names": ["root"],
+          "allowed_abbreviations": ["OEE", "PLC", "UDT", "DT", "WO", "PO", "UNS", "HMI", "API", "CNC", "FSM"]
+        },
+        "property": {
+          "convention": "camelCase",
+          "min_length": 2,
+          "severity": "warning"
+        },
+        "message_handler": {
+          "convention": "camelCase",
+          "min_length": 2,
+          "severity": "warning"
+        },
+        "custom_method": {
+          "convention": "camelCase",
+          "min_length": 2,
+          "severity": "warning"
+        }
+      }
+    }
+  },
+  "PollingIntervalRule": {
+    "enabled": true,
+    "kwargs": {
+      "minimum_interval": 10000
+    }
+  },
+  "PylintScriptRule": {
+    "enabled": true,
+    "kwargs": {
+      "pylintrc": null,
+      "batch_mode": true,
+      "debug": false,
+      "category_mapping": {
+        "F": "error",
+        "E": "error",
+        "W": "warning",
+        "C": "warning",
+        "R": "warning"
+      }
+    }
+  },
+  "UnusedCustomPropertiesRule": {
+    "enabled": false,
+    "_reason": "Disabled for initial adoption. Kanoa views use complex binding patterns that trigger false positives. Enable per-project once baseline is established."
+  },
+  "ExcessiveContextDataRule": {
+    "enabled": true,
+    "kwargs": {
+      "max_array_size": 50,
+      "max_sibling_properties": 50,
+      "max_nesting_depth": 5,
+      "max_data_points": 1000
+    }
+  },
+  "BadComponentReferenceRule": {
+    "enabled": true,
+    "kwargs": {
+      "severity": "warning",
+      "_reason": "Warning for now -- many existing Kanoa views use traversal patterns. Move to error after legacy views are cleaned up."
+    }
+  },
+  "ComponentReferenceValidationRule": {
+    "enabled": true,
+    "kwargs": {
+      "validate_expressions": true,
+      "validate_property_bindings": true,
+      "validate_scripts": true
+    }
+  }
+}
